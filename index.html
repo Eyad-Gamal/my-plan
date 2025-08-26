@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة الوجبات الأسبوعية لإنقاص الوزن</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            direction: rtl;
+        }
+        
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .slide {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .title-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .title-slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .title-slide h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title-slide p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .day-slide {
+            border-right: 5px solid #4CAF50;
+            position: relative;
+        }
+        
+        .day-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, #FF6B6B, #FF5252);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .day-title {
+            font-size: 2.5rem;
+            color: #2E3A59;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .meals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        
+        .meal-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: #4CAF50;
+        }
+        
+        .meal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+        }
+        
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .meal-type {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .meal-time {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .meal-details {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .meal-details strong {
+            color: #FF5722;
+            font-weight: 600;
+        }
+        
+        .meal-details ul {
+            list-style: none;
+            padding-right: 0;
+        }
+        
+        .meal-details li {
+            padding: 3px 0;
+            padding-right: 15px;
+            position: relative;
+        }
+        
+        .meal-details li::before {
+            content: '•';
+            color: #4CAF50;
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+        }
+        
+        .calories {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            box-shadow: 0 3px 10px rgba(255, 152, 0, 0.3);
+        }
+        
+        .special-day {
+            background: linear-gradient(135deg, #9C27B0, #673AB7);
+            color: white;
+        }
+        
+        .special-day .meal-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .special-day .meal-type {
+            color: #FFE082;
+        }
+        
+        .special-day .meal-details {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .icon {
+            font-size: 1.2rem;
+        }
+        
+        .tips-slide {
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+            color: white;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .tip-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .tip-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .summary-slide {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            text-align: center;
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .title-slide h1 {
+                font-size: 2.5rem;
+            }
+            
+            .day-title {
+                font-size: 2rem;
+            }
+            
+            .meals-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide {
+                padding: 20px;
+            }
+            
+            .meal-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Title Slide -->
+        <div class="slide title-slide">
+            <h1>📅 خطة أسبوع كاملة</h1>
+            <p>برنامج غذائي متوازن ومفصل لإنقاص الوزن بطريقة صحية</p>
+        <!-- Progress Tracking Slide -->
+        <div class="slide" style="background: linear-gradient(135deg, #11998e, #38ef7d); color: white;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px; text-align: center;">📈 تتبع التقدم</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>⚖️</span> قياس الوزن
+                    </div>
+                    <p>وزن نفسك مرة واحدة أسبوعياً، نفس اليوم ونفس الوقت، بعد الاستيقاظ وقبل الإفطار</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>📏</span> قياس المحيط
+                    </div>
+                    <p>قس محيط الخصر والأرداف والذراعين كل أسبوعين، أحياناً الوزن يثبت لكن المقاسات تقل</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>📱</span> تطبيق التتبع
+                    </div>
+                    <p>استخدم تطبيق لحساب السعرات أو اكتب في مفكرة يومية لتتبع التزامك</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>📊</span> التقييم الشهري
+                    </div>
+                    <p>كل شهر قيم النتائج واضبط الخطة حسب الحاجة، الهدف 2-4 كيلو شهرياً</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meal Prep Tips -->
+        <div class="slide" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px; text-align: center;">🍱 نصائح تحضير الوجبات</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>📅</span> التحضير المسبق
+                    </div>
+                    <p>حضر البروتينات يوم الجمعة للأسبوع كله، اسلقي الفرخة والبيض مرة واحدة</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🥗</span> السلطة الجاهزة
+                    </div>
+                    <p>جهز السلطة ليومين أو ثلاثة مقدماً، احتفظ بالطماطم منفصلة لتجنب الذبول</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🍚</span> الكربوهيدرات
+                    </div>
+                    <p>اطبخ الرز والمكرونة بكمية كبيرة واحفظها في الثلاجة 3-4 أيام</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>❄️</span> التجميد الذكي
+                    </div>
+                    <p>جمد الفرخة مقطعة قطع فردية، البيض المسلوق يحفظ في الثلاجة أسبوع</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shopping List -->
+        <div class="slide" style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px; text-align: center;">🛒 قائمة التسوق الأسبوعية</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🍗</span> البروتينات
+                    </div>
+                    <ul style="list-style: none; padding-right: 0;">
+                        <li style="padding: 5px 0;">• 1.5 كيلو صدور فرخة</li>
+                        <li style="padding: 5px 0;">• 30 بيضة</li>
+                        <li style="padding: 5px 0;">• 4 علب تونة</li>
+                        <li style="padding: 5px 0;">• 500 جم جبنة قريش</li>
+                        <li style="padding: 5px 0;">• 500 جم لحمة قليلة الدهن</li>
+                        <li style="padding: 5px 0;">• 1 كيلو سمك فيليه</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🌾</span> الكربوهيدرات
+                    </div>
+                    <ul style="list-style: none; padding-right: 0;">
+                        <li style="padding: 5px 0;">• رغيف توست بني</li>
+                        <li style="padding: 5px 0;">• عبوة خبز سن</li>
+                        <li style="padding: 5px 0;">• 3 أرغفة بلدي</li>
+                        <li style="padding: 5px 0;">• 1 كيلو رز</li>
+                        <li style="padding: 5px 0;">• 500 جم مكرونة</li>
+                        <li style="padding: 5px 0;">• 500 جم شوفان</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🥬</span> الخضروات والفواكه
+                    </div>
+                    <ul style="list-style: none; padding-right: 0;">
+                        <li style="padding: 5px 0;">• 2 كيلو خيار</li>
+                        <li style="padding: 5px 0;">• 2 كيلو طماطم</li>
+                        <li style="padding: 5px 0;">• حزمتين خس</li>
+                        <li style="padding: 5px 0;">• حزمة جرجير</li>
+                        <li style="padding: 5px 0;">• 1 كيلو جزر</li>
+                        <li style="padding: 5px 0;">• 7 تفاحات</li>
+                        <li style="padding: 5px 0;">• 4 برتقالات</li>
+                        <li style="padding: 5px 0;">• 4 موزات</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🥛</span> منتجات الألبان وأخرى
+                    </div>
+                    <ul style="list-style: none; padding-right: 0;">
+                        <li style="padding: 5px 0;">• لبن خالي الدسم</li>
+                        <li style="padding: 5px 0;">• 8 علب زبادي لايت</li>
+                        <li style="padding: 5px 0;">• عبوة لوز</li>
+                        <li style="padding: 5px 0;">• عبوة جوز</li>
+                        <li style="padding: 5px 0;">• ليمون</li>
+                        <li style="padding: 5px 0;">• بخاخ زيت للطبخ</li>
+                        <li style="padding: 5px 0;">• توابل وبهارات</li>
+                        <li style="padding: 5px 0;">• عسل طبيعي</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Day 1 -->
+        <div class="slide day-slide">
+            <div class="day-number">1</div>
+            <h2 class="day-title">🟢 اليوم الأول</h2>
+            <div class="meals-grid">
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-type">
+                            <span class="icon">🍳</span> الإفطار
+                        </div>
+                        <div class="meal-time">11:30 ص</div>
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>3 بيض (2 مسلوق + 1 أومليت)</li>
+                            <li>2 توست بني (120 جم تقريباً)</li>
+                            <li>خيار + طماطم + خس</li>
+                        </ul>
+                        <strong>البديل:</strong> ½ كوب شوفان + لبن خالي الدسم + موزة
+                    </div>
+                    <div class="calories">450 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-type">
+                            <span class="icon">🍽️</span> الغداء
+                        </div>
+                        <div class="meal-time">3:30 م</div>
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>200 جم صدر فرخة مشوي/مسلوق</li>
+                            <li>½ كوب رز (100 جم مطبوخ)</li>
+                            <li>سلطة كبيرة (طماطم، خيار، جزر، بصل، ليمون)</li>
+                        </ul>
+                        <strong>البديل:</strong> 200 جم سمك مشوي أو 150 جم لحمة قليلة الدهن
+                    </div>
+                    <div class="calories">650 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-type">
+                            <span class="icon">🍎</span> سناك
+                        </div>
+                        <div class="meal-time">7:00 م</div>
+                    </div>
+                    <div class="meal-details">
+                        علبة زبادي لايت + تفاحة
+                    </div>
+                    <div class="calories">250 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-type">
+                            <span class="icon">🌙</span> العشاء
+                        </div>
+                        <div class="meal-time">10:30 م</div>
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>علبة تونة (مصفاة من الزيت) + عصرة ليمون</li>
+                            <li>2 بيضة مسلوقة</li>
+                            <li>طبق سلطة</li>
+                        </ul>
+                        <strong>البديل:</strong> 150 جم جبنة قريش + خيار
+                    </div>
+                    <div class="calories">500 سعرة حرارية</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Day 2 -->
+        <div class="slide day-slide">
+            <div class="day-number">2</div>
+            <h2 class="day-title">🟢 اليوم الثاني</h2>
+            <div class="meals-grid">
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍳</span> الإفطار
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>2 بيض + 50 جم جبنة قريش</li>
+                            <li>1 رغيف بلدي صغير</li>
+                            <li>خيار/جرجير</li>
+                        </ul>
+                    </div>
+                    <div class="calories">430 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🥩</span> الغداء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>200 جم لحمة مشوية/مسلوقة</li>
+                            <li>2 رغيف سن صغير</li>
+                            <li>سلطة</li>
+                        </ul>
+                    </div>
+                    <div class="calories">700 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🥜</span> سناك
+                    </div>
+                    <div class="meal-details">
+                        حفنة لوز (30 جم)
+                    </div>
+                    <div class="calories">200 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🌙</span> العشاء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>150 جم تونة أو فرخة مشوية</li>
+                            <li>خضار سوتيه (بخاخ زيت + ملح وفلفل)</li>
+                            <li>سلطة</li>
+                        </ul>
+                    </div>
+                    <div class="calories">500 سعرة حرارية</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Day 3 -->
+        <div class="slide day-slide">
+            <div class="day-number">3</div>
+            <h2 class="day-title">🟢 اليوم الثالث</h2>
+            <div class="meals-grid">
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🥣</span> الإفطار
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>½ كوب شوفان + لبن خالي الدسم + موزة</li>
+                            <li>معلقة صغيرة عسل (اختياري)</li>
+                        </ul>
+                    </div>
+                    <div class="calories">450 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍝</span> الغداء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>200 جم فرخة مشوية</li>
+                            <li>½ كوب مكرونة مسلوقة (من غير زيت)</li>
+                            <li>سلطة</li>
+                        </ul>
+                    </div>
+                    <div class="calories">650 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍊</span> سناك
+                    </div>
+                    <div class="meal-details">
+                        زبادي لايت + برتقالة
+                    </div>
+                    <div class="calories">220 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🥚</span> العشاء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>3 بيض (2 مسلوق + 1 أومليت)</li>
+                            <li>سلطة</li>
+                            <li>خيار + خس</li>
+                        </ul>
+                    </div>
+                    <div class="calories">480 سعرة حرارية</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Day 4 -->
+        <div class="slide day-slide">
+            <div class="day-number">4</div>
+            <h2 class="day-title">🟢 اليوم الرابع</h2>
+            <div class="meals-grid">
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍳</span> الإفطار
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>2 بيض + 2 توست بني</li>
+                            <li>طماطم + خيار</li>
+                        </ul>
+                    </div>
+                    <div class="calories">420 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🐟</span> الغداء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>200 جم سمك مشوي</li>
+                            <li>½ كوب رز</li>
+                            <li>سلطة</li>
+                        </ul>
+                    </div>
+                    <div class="calories">680 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🥜</span> سناك
+                    </div>
+                    <div class="meal-details">
+                        زبادي + حفنة جوز
+                    </div>
+                    <div class="calories">230 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🌙</span> العشاء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>150 جم تونة</li>
+                            <li>1 بيضة</li>
+                            <li>خضار سوتيه</li>
+                        </ul>
+                    </div>
+                    <div class="calories">480 سعرة حرارية</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Day 5 -->
+        <div class="slide day-slide">
+            <div class="day-number">5</div>
+            <h2 class="day-title">🟢 اليوم الخامس</h2>
+            <div class="meals-grid">
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🥣</span> الإفطار
+                    </div>
+                    <div class="meal-details">
+                        ½ كوب شوفان + لبن لايت + تفاحة
+                    </div>
+                    <div class="calories">450 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍗</span> الغداء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>200 جم فرخة</li>
+                            <li>2 رغيف سن صغير</li>
+                            <li>سلطة</li>
+                        </ul>
+                    </div>
+                    <div class="calories">650 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🥚</span> سناك
+                    </div>
+                    <div class="meal-details">
+                        2 بيضة مسلوقة + خيار
+                    </div>
+                    <div class="calories">200 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🧀</span> العشاء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>جبنة قريش (150 جم)</li>
+                            <li>سلطة كبيرة</li>
+                        </ul>
+                    </div>
+                    <div class="calories">500 سعرة حرارية</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Day 6 -->
+        <div class="slide day-slide">
+            <div class="day-number">6</div>
+            <h2 class="day-title">🟢 اليوم السادس</h2>
+            <div class="meals-grid">
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍳</span> الإفطار
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>3 بيض (2 مسلوق + 1 أومليت)</li>
+                            <li>1 رغيف بلدي صغير</li>
+                            <li>خيار</li>
+                        </ul>
+                    </div>
+                    <div class="calories">430 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🥩</span> الغداء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>200 جم لحمة مشوية</li>
+                            <li>½ كوب مكرونة</li>
+                            <li>سلطة</li>
+                        </ul>
+                    </div>
+                    <div class="calories">700 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍌</span> سناك
+                    </div>
+                    <div class="meal-details">
+                        علبة زبادي + موزة
+                    </div>
+                    <div class="calories">250 سعرة حرارية</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🌙</span> العشاء
+                    </div>
+                    <div class="meal-details">
+                        <ul>
+                            <li>تونة (150 جم)</li>
+                            <li>سلطة</li>
+                            <li>بيضة مسلوقة</li>
+                        </ul>
+                    </div>
+                    <div class="calories">480 سعرة حرارية</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Day 7 - Special Day -->
+        <div class="slide day-slide special-day">
+            <div class="day-number">7</div>
+            <h2 class="day-title">🟢 اليوم السابع - وجبة مفتوحة</h2>
+            <div class="meals-grid">
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍳</span> الإفطار
+                    </div>
+                    <div class="meal-details">
+                        التزم بالإفطار العادي كالأيام السابقة
+                    </div>
+                    <div class="calories">حسب الاختيار</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍕</span> الغداء - وجبة مفتوحة
+                    </div>
+                    <div class="meal-details">
+                        يمكنك اختيار وجبة واحدة مفضلة:<br>
+                        بيتزا / برجر / كشري<br>
+                        <strong>⚠️ أهم حاجة:</strong> وجبة واحدة بس مش اليوم كله free
+                    </div>
+                    <div class="calories">حسب الاختيار</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🍎</span> سناك
+                    </div>
+                    <div class="meal-details">
+                        التزم بالسناك العادي كالأيام السابقة
+                    </div>
+                    <div class="calories">حسب الاختيار</div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-type">
+                        <span class="icon">🌙</span> العشاء
+                    </div>
+                    <div class="meal-details">
+                        التزم بالعشاء العادي كالأيام السابقة
+                    </div>
+                    <div class="calories">حسب الاختيار</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tips Slide -->
+        <div class="slide tips-slide">
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px; text-align: center;">📌 ملاحظات مهمة</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🥒</span> وجبات إضافية
+                    </div>
+                    <p>لو جعان بين الوجبات → خيار/خس/جرجير unlimited (سعرات قليلة)</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>📉</span> تعديل السعرات
+                    </div>
+                    <p>كل أسبوعين لو الوزن وقف ننقص 100–150 كالوري من الرز/العيش</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>💧</span> شرب الماء
+                    </div>
+                    <p>اشرب 2-3 لتر ماء يومياً، كوب ماء قبل كل وجبة بـ 30 دقيقة</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🚶‍♂️</span> النشاط البدني
+                    </div>
+                    <p>مشي 30-45 دقيقة يومياً أو 3 مرات تمرين أسبوعياً لنتائج أفضل</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>😴</span> النوم الصحي
+                    </div>
+                    <p>نوم 7-8 ساعات يومياً، تجنب الأكل قبل النوم بساعتين</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🧂</span> التوابل والطبخ
+                    </div>
+                    <p>استخدم البهارات والأعشاب، قلل الملح والسكر، طبخ مسلوق أو مشوي</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Summary Slide -->
+        <div class="slide summary-slide">
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px;">📊 ملخص الخطة الغذائية</h2>
+            <div class="summary-stats">
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">أيام متوازنة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1850</div>
+                    <div class="stat-label">متوسط السعرات اليومية</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">وجبات يومياً بمواعيد محددة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">وجبة مفتوحة أسبوعياً</div>
+                </div>
+            </div>
+            <div style="margin-top: 40px; font-size: 1.3rem; line-height: 1.6;">
+                <p>✨ خطة متوازنة بمواعيد محددة للوجبات لضمان الانتظام</p>
+                <p>💪 مصادر بروتين متنوعة ومتاحة بأسعار معقولة</p>
+                <p>🎯 بدائل متعددة لكل وجبة حسب التفضيل والإمكانيات</p>
+                <p>📈 نظام مرن للتعديل حسب استجابة الجسم</p>
+                <p>🍕 يوم راحة أسبوعي لكسر الروتين والحفاظ على الدافعية</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>💰</span> توفير التكلفة
+                    </div>
+                    <p>حاول تخلي أغلب البروتين فرخة + بيض + تونة + جبنة قريش = أرخص وأسهل</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>⚖️</span> أوزان مهمة
+                    </div>
+                    <p>الرز/مكرونة/عيش: وزنهم مطبوخ (½ كوب = حوالي 100 جم مطبوخ)</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>
